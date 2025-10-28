@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flights</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>Flights</h1>
+    {% if flights %}
+    <table>
+        <thead>
+            <tr>
+                <th>Flight #</th>
+                <th>Airlines</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Date</th>
+                <th>Estimated Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in flights %}
+            <tr>
+                <td>{{ f.flight_number }}</td>
+                <td>{{ f.operating_airlines }}</td>
+                <td>{{ f.departure_city }}</td>
+                <td>{{ f.arrival_city }}</td>
+                <td>{{ f.date_of_departure }}</td>
+                <td>{{ f.estimated_departure_time }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No flights found.</p>
+    {% endif %}
+</body>
+</html>
